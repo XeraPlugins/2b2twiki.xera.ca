@@ -1,0 +1,23 @@
+[Unit]
+Description=2b2twiki.xera.ca
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=wiki
+Group=wiki
+WorkingDirectory=/opt/2b2twiki
+Environment=WIKI_DATA=/opt/2b2twiki/data
+Environment=WIKI_BIND=127.0.0.1:8080
+Environment=WIKI_SECURE_COOKIES=true
+Environment=RUST_LOG=info
+ExecStart=/opt/2b2twiki/wiki serve
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/2b2twiki/data
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
