@@ -51,7 +51,7 @@ Every command takes `--data DIR` (or `WIKI_DATA`), which defaults to `./data`. T
 
 ## Deploying
 
-A systemd unit is in [`deploy/wiki.service`](deploy/wiki.service) and a Caddy example is in [`deploy/Caddyfile`](deploy/Caddyfile). There is also a [`Dockerfile`](Dockerfile):
+A systemd unit is in [`deploy/wiki.service`](deploy/wiki.service). For the reverse proxy there's an nginx config in [`deploy/nginx.conf`](deploy/nginx.conf), with Let's Encrypt certs, a rate limit on login and an image cache, plus a Caddy example in [`deploy/Caddyfile`](deploy/Caddyfile). There is also a [`Dockerfile`](Dockerfile):
 
 ```sh
 docker build -t 2b2twiki .
